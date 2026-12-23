@@ -1,0 +1,31 @@
+
+> portfolio-api@1.0.0 test
+> node --test tests/api.test.js
+
+GET /api/profiles
+POST /api/profiles
+GET /api/profiles/2
+PUT /api/profiles/2
+DELETE /api/profiles/2
+GET /api/profiles/2
+✔ Profile API: all CRUD operations (303.868174ms)
+POST /api/profiles
+POST /api/profiles
+POST /api/profiles
+POST /api/profiles
+PUT /api/profiles/1
+PUT /api/profiles/9999
+DELETE /api/profiles/9999
+GET /api/unknown
+✔ Invalid input, missing profile and unknown route (57.766971ms)
+GET /api/profiles
+✔ Centralized handler returns 500 for unexpected errors (12.066693ms)
+Simulated model failure in test
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1690.972817

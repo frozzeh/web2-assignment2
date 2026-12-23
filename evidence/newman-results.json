@@ -1,0 +1,3171 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "ade8094d-c3c0-4c62-be7e-dd4d064eefb6",
+        "name": "01 - Get all profiles",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "profiles"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "5db27d81-71c7-4833-aa61-50a4f2dcbf0a",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Returns an array\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+              ],
+              "_lastExecutionId": "6a70524c-0f72-453d-83a8-ece14e93d0da"
+            }
+          }
+        ]
+      },
+      {
+        "id": "7528ffe1-d2fb-4309-a79c-0d060a770e97",
+        "name": "02 - Create profile",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "profiles"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"title\": \"Developer\",\n  \"biography\": \"Building APIs.\",\n  \"skills\": [\n    \"JavaScript\"\n  ]\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "1de3e6c2-6092-4c74-9df5-d318effdd9e0",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Profile created\", function () { pm.expect(pm.response.json().name).to.eql(\"Alex Morgan\"); });",
+                "pm.collectionVariables.set(\"profileId\", pm.response.json().id);"
+              ],
+              "_lastExecutionId": "fdcba60b-7b37-4dc7-a82c-b50442b2f241"
+            }
+          }
+        ]
+      },
+      {
+        "id": "f4928618-5656-497b-9baf-597438f86eb6",
+        "name": "03 - Get one profile",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "profiles",
+              "{{profileId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "0ea18ea8-8b46-405a-bb66-4aab5e1dbf84",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Correct profile\", function () { pm.expect(pm.response.json().name).to.eql(\"Alex Morgan\"); });"
+              ],
+              "_lastExecutionId": "8ebf5d34-79e0-4f7a-b6de-c93fc5030a5c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9672befd-8d73-44f3-8832-51feb6b64b72",
+        "name": "04 - Update profile",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "profiles",
+              "{{profileId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"title\": \"Backend Developer\",\n  \"biography\": \"Building APIs.\",\n  \"skills\": [\n    \"JavaScript\",\n    \"Node.js\"\n  ]\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "cee23c58-c718-4035-847b-69e04288656e",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Title updated\", function () { pm.expect(pm.response.json().title).to.eql(\"Backend Developer\"); });"
+              ],
+              "_lastExecutionId": "f5a2a5e0-55b3-42a3-b76f-ef40df4f7f8d"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2f51243b-c642-436d-bf42-ab326ba23d32",
+        "name": "05 - Delete profile",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "profiles",
+              "{{profileId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "22c8d9cb-2b2f-4ed8-92de-d8dfd38e11d4",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Profile deleted\", function () { pm.expect(pm.response.json().message).to.eql(\"Profile deleted\"); });"
+              ],
+              "_lastExecutionId": "15da2503-3e71-4d74-9855-dfce708e0f6a"
+            }
+          }
+        ]
+      },
+      {
+        "id": "de38c4a3-c62c-4e0f-ac2a-add14c7e5edd",
+        "name": "06 - Missing profile",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "profiles",
+              "{{profileId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "e6e6e783-1139-4cf8-920f-edb0562579bd",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Not found\", function () { pm.expect(pm.response.json().error).to.eql(\"Profile not found\"); });"
+              ],
+              "_lastExecutionId": "d4d3bab7-285e-4e0c-bf87-97f2a3c3d948"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c6a630aa-4655-4d07-9f8d-503153c0978f",
+        "name": "07 - Missing required fields",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "profiles"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Alex Morgan\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "7a239924-dc94-4840-bae1-e1e2fb76d66d",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Validation error\", function () { pm.expect(pm.response.json().error).to.eql(\"email is required\"); });"
+              ],
+              "_lastExecutionId": "84c1cfc0-a60d-4cf3-b07b-b19e9aafb61c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d6b90de8-7a49-4b97-b904-90b1f5964cf6",
+        "name": "08 - Invalid update",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "profiles",
+              "1"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "58d47766-9a86-497d-a72a-4aeec947eba0",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Validation error\", function () { pm.expect(pm.response.json().error).to.eql(\"name is required\"); });"
+              ],
+              "_lastExecutionId": "e007b074-0e58-451c-a799-2993422fed5e"
+            }
+          }
+        ]
+      },
+      {
+        "id": "adabf5c3-19a7-4141-bcde-4fa6797e17b9",
+        "name": "09 - Unknown route",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "unknown"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "8e8f229f-ed36-43a5-ab4b-a591d61ca2d8",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"Route not found\", function () { pm.expect(pm.response.json().error).to.eql(\"Route not found\"); });"
+              ],
+              "_lastExecutionId": "19e06193-8e91-4134-8115-eea4ac920bb1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "7525f108-fc85-4160-91d5-54a4bfb99c63",
+        "name": "10 - Malformed JSON",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "profiles"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{bad",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "e85a095c-bcb9-41bf-914c-b8855039bb9f",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });",
+                "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                "pm.test(\"JSON error\", function () { pm.expect(pm.response.json().error).to.eql(\"Invalid JSON\"); });"
+              ],
+              "_lastExecutionId": "ff9f1d3c-8a0e-40f6-9a5a-fdea2cf6ca2f"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:3000",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "2",
+        "key": "profileId"
+      }
+    ],
+    "info": {
+      "_postman_id": "24eef2ad-b4a6-450e-b258-3e98e09a1d77",
+      "name": "Portfolio API - Assignment 2",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "environment": {
+    "id": "ec4086c1-78f1-4d2f-bd32-2692867e3946",
+    "values": []
+  },
+  "globals": {
+    "id": "6224f63b-cc04-4364-bc80-441e83e49166",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 30,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 10,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 20.6,
+      "responseMin": 7,
+      "responseMax": 52,
+      "responseSd": 13.536617007214174,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1798007660803,
+      "completed": 1798007661702
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 10,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "7d6206f2-e6e6-420e-a5a5-2f978e85602c",
+          "httpRequestId": "d147aa81-0218-41d9-9712-80dce4247f71"
+        },
+        "item": {
+          "id": "ade8094d-c3c0-4c62-be7e-dd4d064eefb6",
+          "name": "01 - Get all profiles",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "profiles"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5db27d81-71c7-4833-aa61-50a4f2dcbf0a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Returns an array\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+                ],
+                "_lastExecutionId": "6a70524c-0f72-453d-83a8-ece14e93d0da"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "profiles"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "0f940579-f3b5-460f-aab8-1b337e886474",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "1d40bcf7-85f7-4f6f-83ba-4e071f589544",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "187"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"bb-CwIz0I3tsfCui5e9brdPjm7Q9MA\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:20 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              49,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              90,
+              104,
+              97,
+              114,
+              107,
+              121,
+              110,
+              32,
+              65,
+              107,
+              104,
+              109,
+              101,
+              116,
+              111,
+              118,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              122,
+              104,
+              97,
+              114,
+              107,
+              121,
+              110,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              83,
+              111,
+              102,
+              116,
+              119,
+              97,
+              114,
+              101,
+              32,
+              69,
+              110,
+              103,
+              105,
+              110,
+              101,
+              101,
+              114,
+              105,
+              110,
+              103,
+              32,
+              83,
+              116,
+              117,
+              100,
+              101,
+              110,
+              116,
+              34,
+              44,
+              34,
+              98,
+              105,
+              111,
+              103,
+              114,
+              97,
+              112,
+              104,
+              121,
+              34,
+              58,
+              34,
+              76,
+              101,
+              97,
+              114,
+              110,
+              105,
+              110,
+              103,
+              32,
+              98,
+              97,
+              99,
+              107,
+              101,
+              110,
+              100,
+              32,
+              119,
+              101,
+              98,
+              32,
+              100,
+              101,
+              118,
+              101,
+              108,
+              111,
+              112,
+              109,
+              101,
+              110,
+              116,
+              46,
+              34,
+              44,
+              34,
+              115,
+              107,
+              105,
+              108,
+              108,
+              115,
+              34,
+              58,
+              91,
+              34,
+              74,
+              97,
+              118,
+              97,
+              83,
+              99,
+              114,
+              105,
+              112,
+              116,
+              34,
+              44,
+              34,
+              78,
+              111,
+              100,
+              101,
+              46,
+              106,
+              115,
+              34,
+              93,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 52,
+          "responseSize": 187
+        },
+        "id": "ade8094d-c3c0-4c62-be7e-dd4d064eefb6",
+        "assertions": [
+          {
+            "assertion": "Status is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Returns an array",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "c6bdfa27-fb0d-4e75-8b6f-59231bea71ac",
+          "length": 10,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "88f9fa02-aeb4-4526-8743-ebeb2888078f"
+        },
+        "item": {
+          "id": "7528ffe1-d2fb-4309-a79c-0d060a770e97",
+          "name": "02 - Create profile",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "profiles"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"title\": \"Developer\",\n  \"biography\": \"Building APIs.\",\n  \"skills\": [\n    \"JavaScript\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1de3e6c2-6092-4c74-9df5-d318effdd9e0",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Profile created\", function () { pm.expect(pm.response.json().name).to.eql(\"Alex Morgan\"); });",
+                  "pm.collectionVariables.set(\"profileId\", pm.response.json().id);"
+                ],
+                "_lastExecutionId": "fdcba60b-7b37-4dc7-a82c-b50442b2f241"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "profiles"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "21a5dce4-b643-41a5-aa96-6fa0816121a7",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "151",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"title\": \"Developer\",\n  \"biography\": \"Building APIs.\",\n  \"skills\": [\n    \"JavaScript\"\n  ]\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "20abfda5-1af5-46c4-a78b-5902d25e83b3",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "129"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"81-WI1JZjkCE21qFZzb7/EIitPNKuk\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:20 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              65,
+              108,
+              101,
+              120,
+              32,
+              77,
+              111,
+              114,
+              103,
+              97,
+              110,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              97,
+              108,
+              101,
+              120,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              68,
+              101,
+              118,
+              101,
+              108,
+              111,
+              112,
+              101,
+              114,
+              34,
+              44,
+              34,
+              98,
+              105,
+              111,
+              103,
+              114,
+              97,
+              112,
+              104,
+              121,
+              34,
+              58,
+              34,
+              66,
+              117,
+              105,
+              108,
+              100,
+              105,
+              110,
+              103,
+              32,
+              65,
+              80,
+              73,
+              115,
+              46,
+              34,
+              44,
+              34,
+              115,
+              107,
+              105,
+              108,
+              108,
+              115,
+              34,
+              58,
+              91,
+              34,
+              74,
+              97,
+              118,
+              97,
+              83,
+              99,
+              114,
+              105,
+              112,
+              116,
+              34,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 40,
+          "responseSize": 129
+        },
+        "id": "7528ffe1-d2fb-4309-a79c-0d060a770e97",
+        "assertions": [
+          {
+            "assertion": "Status is 201",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Profile created",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "51aa5aed-3c80-48da-a195-43e3676590a3",
+          "length": 10,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "e4aa9504-e509-4609-819c-ed72e44859e1"
+        },
+        "item": {
+          "id": "f4928618-5656-497b-9baf-597438f86eb6",
+          "name": "03 - Get one profile",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "profiles",
+                "{{profileId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0ea18ea8-8b46-405a-bb66-4aab5e1dbf84",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Correct profile\", function () { pm.expect(pm.response.json().name).to.eql(\"Alex Morgan\"); });"
+                ],
+                "_lastExecutionId": "8ebf5d34-79e0-4f7a-b6de-c93fc5030a5c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "profiles",
+              "2"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "7d02c5c3-6965-475f-a48d-31a931e427d0",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "c5acaeb9-8cab-4f96-91fc-58c6e74ce532",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "129"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"81-WI1JZjkCE21qFZzb7/EIitPNKuk\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              65,
+              108,
+              101,
+              120,
+              32,
+              77,
+              111,
+              114,
+              103,
+              97,
+              110,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              97,
+              108,
+              101,
+              120,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              68,
+              101,
+              118,
+              101,
+              108,
+              111,
+              112,
+              101,
+              114,
+              34,
+              44,
+              34,
+              98,
+              105,
+              111,
+              103,
+              114,
+              97,
+              112,
+              104,
+              121,
+              34,
+              58,
+              34,
+              66,
+              117,
+              105,
+              108,
+              100,
+              105,
+              110,
+              103,
+              32,
+              65,
+              80,
+              73,
+              115,
+              46,
+              34,
+              44,
+              34,
+              115,
+              107,
+              105,
+              108,
+              108,
+              115,
+              34,
+              58,
+              91,
+              34,
+              74,
+              97,
+              118,
+              97,
+              83,
+              99,
+              114,
+              105,
+              112,
+              116,
+              34,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 14,
+          "responseSize": 129
+        },
+        "id": "f4928618-5656-497b-9baf-597438f86eb6",
+        "assertions": [
+          {
+            "assertion": "Status is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Correct profile",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "1c339831-a2a2-4d27-80d7-12ff766ffa5f",
+          "length": 10,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "217d43b3-a4fd-4449-b1c5-242b8dacae82"
+        },
+        "item": {
+          "id": "9672befd-8d73-44f3-8832-51feb6b64b72",
+          "name": "04 - Update profile",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "profiles",
+                "{{profileId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"title\": \"Backend Developer\",\n  \"biography\": \"Building APIs.\",\n  \"skills\": [\n    \"JavaScript\",\n    \"Node.js\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "cee23c58-c718-4035-847b-69e04288656e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Title updated\", function () { pm.expect(pm.response.json().title).to.eql(\"Backend Developer\"); });"
+                ],
+                "_lastExecutionId": "f5a2a5e0-55b3-42a3-b76f-ef40df4f7f8d"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "profiles",
+              "2"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "9183a8b2-864d-4b6b-8193-5eb8f1dbbe80",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "174",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"title\": \"Backend Developer\",\n  \"biography\": \"Building APIs.\",\n  \"skills\": [\n    \"JavaScript\",\n    \"Node.js\"\n  ]\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "e928c8f0-1558-46dd-9989-1bb9fd21b5ff",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "147"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"93-hC3sdY1FVgBMx3R9DYBBDWLfCxc\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              65,
+              108,
+              101,
+              120,
+              32,
+              77,
+              111,
+              114,
+              103,
+              97,
+              110,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              97,
+              108,
+              101,
+              120,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              66,
+              97,
+              99,
+              107,
+              101,
+              110,
+              100,
+              32,
+              68,
+              101,
+              118,
+              101,
+              108,
+              111,
+              112,
+              101,
+              114,
+              34,
+              44,
+              34,
+              98,
+              105,
+              111,
+              103,
+              114,
+              97,
+              112,
+              104,
+              121,
+              34,
+              58,
+              34,
+              66,
+              117,
+              105,
+              108,
+              100,
+              105,
+              110,
+              103,
+              32,
+              65,
+              80,
+              73,
+              115,
+              46,
+              34,
+              44,
+              34,
+              115,
+              107,
+              105,
+              108,
+              108,
+              115,
+              34,
+              58,
+              91,
+              34,
+              74,
+              97,
+              118,
+              97,
+              83,
+              99,
+              114,
+              105,
+              112,
+              116,
+              34,
+              44,
+              34,
+              78,
+              111,
+              100,
+              101,
+              46,
+              106,
+              115,
+              34,
+              93,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 17,
+          "responseSize": 147
+        },
+        "id": "9672befd-8d73-44f3-8832-51feb6b64b72",
+        "assertions": [
+          {
+            "assertion": "Status is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Title updated",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "4bd886c7-8fe0-460b-a6cb-ab5347c9ae81",
+          "length": 10,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "7998e187-7e30-417a-9a95-6ffc96cbac28"
+        },
+        "item": {
+          "id": "2f51243b-c642-436d-bf42-ab326ba23d32",
+          "name": "05 - Delete profile",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "profiles",
+                "{{profileId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "22c8d9cb-2b2f-4ed8-92de-d8dfd38e11d4",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Profile deleted\", function () { pm.expect(pm.response.json().message).to.eql(\"Profile deleted\"); });"
+                ],
+                "_lastExecutionId": "15da2503-3e71-4d74-9855-dfce708e0f6a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "profiles",
+              "2"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ad297700-32f3-464f-9348-0cf5c59b2ffa",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "7085eefd-6377-47ba-b199-2c0f280edcaf",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "187"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"bb-tOIGZ0qCuQwft9OngNjpHWkvMmw\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              102,
+              105,
+              108,
+              101,
+              32,
+              100,
+              101,
+              108,
+              101,
+              116,
+              101,
+              100,
+              34,
+              44,
+              34,
+              112,
+              114,
+              111,
+              102,
+              105,
+              108,
+              101,
+              34,
+              58,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              50,
+              44,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              65,
+              108,
+              101,
+              120,
+              32,
+              77,
+              111,
+              114,
+              103,
+              97,
+              110,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              97,
+              108,
+              101,
+              120,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              34,
+              66,
+              97,
+              99,
+              107,
+              101,
+              110,
+              100,
+              32,
+              68,
+              101,
+              118,
+              101,
+              108,
+              111,
+              112,
+              101,
+              114,
+              34,
+              44,
+              34,
+              98,
+              105,
+              111,
+              103,
+              114,
+              97,
+              112,
+              104,
+              121,
+              34,
+              58,
+              34,
+              66,
+              117,
+              105,
+              108,
+              100,
+              105,
+              110,
+              103,
+              32,
+              65,
+              80,
+              73,
+              115,
+              46,
+              34,
+              44,
+              34,
+              115,
+              107,
+              105,
+              108,
+              108,
+              115,
+              34,
+              58,
+              91,
+              34,
+              74,
+              97,
+              118,
+              97,
+              83,
+              99,
+              114,
+              105,
+              112,
+              116,
+              34,
+              44,
+              34,
+              78,
+              111,
+              100,
+              101,
+              46,
+              106,
+              115,
+              34,
+              93,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 14,
+          "responseSize": 187
+        },
+        "id": "2f51243b-c642-436d-bf42-ab326ba23d32",
+        "assertions": [
+          {
+            "assertion": "Status is 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Profile deleted",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "ecee28b0-4c82-4742-b272-c102807133c5",
+          "length": 10,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "d6e424ad-5a60-4f28-b95f-8e25cb2ff5ea"
+        },
+        "item": {
+          "id": "de38c4a3-c62c-4e0f-ac2a-add14c7e5edd",
+          "name": "06 - Missing profile",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "profiles",
+                "{{profileId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e6e6e783-1139-4cf8-920f-edb0562579bd",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Not found\", function () { pm.expect(pm.response.json().error).to.eql(\"Profile not found\"); });"
+                ],
+                "_lastExecutionId": "d4d3bab7-285e-4e0c-bf87-97f2a3c3d948"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "profiles",
+              "2"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "98e75647-a8ff-4ce0-b98b-8859b99139a4",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "ccc21ee1-d904-49a4-88ff-48b64819ca49",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "29"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1d-I4AicTe4uVzfXcUrX0sfy5ioTTw\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              80,
+              114,
+              111,
+              102,
+              105,
+              108,
+              101,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 13,
+          "responseSize": 29
+        },
+        "id": "de38c4a3-c62c-4e0f-ac2a-add14c7e5edd",
+        "assertions": [
+          {
+            "assertion": "Status is 404",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Not found",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "e5190b0c-83b7-483b-9014-ff57c017f3e9",
+          "length": 10,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "8215cd83-d2be-4dc3-baf9-41025e8c8da9"
+        },
+        "item": {
+          "id": "c6a630aa-4655-4d07-9f8d-503153c0978f",
+          "name": "07 - Missing required fields",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "profiles"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Morgan\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "7a239924-dc94-4840-bae1-e1e2fb76d66d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Validation error\", function () { pm.expect(pm.response.json().error).to.eql(\"email is required\"); });"
+                ],
+                "_lastExecutionId": "84c1cfc0-a60d-4cf3-b07b-b19e9aafb61c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "profiles"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "dd4a32cc-54b3-4717-b852-cec6c087a36e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "27",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"name\": \"Alex Morgan\"\n}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "6a719502-380e-4d22-9d28-901af7cc6b3f",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "29"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1d-uJAK8LkPwk686V0gDQJkraBtxT8\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              32,
+              105,
+              115,
+              32,
+              114,
+              101,
+              113,
+              117,
+              105,
+              114,
+              101,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 10,
+          "responseSize": 29
+        },
+        "id": "c6a630aa-4655-4d07-9f8d-503153c0978f",
+        "assertions": [
+          {
+            "assertion": "Status is 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Validation error",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "98d0c4bd-806f-4c4c-ae16-0d71dd863a61",
+          "length": 10,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "fd88f396-e90c-4a9f-8da1-8755e080d5e3"
+        },
+        "item": {
+          "id": "d6b90de8-7a49-4b97-b904-90b1f5964cf6",
+          "name": "08 - Invalid update",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "profiles",
+                "1"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PUT",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "58d47766-9a86-497d-a72a-4aeec947eba0",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Validation error\", function () { pm.expect(pm.response.json().error).to.eql(\"name is required\"); });"
+                ],
+                "_lastExecutionId": "e007b074-0e58-451c-a799-2993422fed5e"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "profiles",
+              "1"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "382d59f3-f431-44b6-8c5c-e67dafac3c6a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "2",
+              "system": true
+            }
+          ],
+          "method": "PUT",
+          "body": {
+            "mode": "raw",
+            "raw": "{}",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "9d99e66c-9c73-40b8-b7f5-673355e0662f",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "28"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1c-Rot2BI1sDts2rb2R9pfKSqROplo\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              110,
+              97,
+              109,
+              101,
+              32,
+              105,
+              115,
+              32,
+              114,
+              101,
+              113,
+              117,
+              105,
+              114,
+              101,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 7,
+          "responseSize": 28
+        },
+        "id": "d6b90de8-7a49-4b97-b904-90b1f5964cf6",
+        "assertions": [
+          {
+            "assertion": "Status is 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Validation error",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "240cb75a-3430-4942-b13f-3437761913e2",
+          "length": 10,
+          "cycles": 1,
+          "position": 8,
+          "iteration": 0,
+          "httpRequestId": "2ccbbbff-a92e-47a5-a8d9-c3d3ccd29dd1"
+        },
+        "item": {
+          "id": "adabf5c3-19a7-4141-bcde-4fa6797e17b9",
+          "name": "09 - Unknown route",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "unknown"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8e8f229f-ed36-43a5-ab4b-a591d61ca2d8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"Route not found\", function () { pm.expect(pm.response.json().error).to.eql(\"Route not found\"); });"
+                ],
+                "_lastExecutionId": "19e06193-8e91-4134-8115-eea4ac920bb1"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "unknown"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "03eef712-fcae-40ba-a03b-bed19d2ed20a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "d70fabab-df6a-45e3-baff-ce28d0158a48",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "27"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"1b-772e0u4nrE48ogbR0KmKfSvrHUE\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              82,
+              111,
+              117,
+              116,
+              101,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 22,
+          "responseSize": 27
+        },
+        "id": "adabf5c3-19a7-4141-bcde-4fa6797e17b9",
+        "assertions": [
+          {
+            "assertion": "Status is 404",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "Route not found",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "afc2259d-0a15-42b3-8324-0bf5571154f9",
+          "length": 10,
+          "cycles": 1,
+          "position": 9,
+          "iteration": 0,
+          "httpRequestId": "525dd6a9-12bc-405f-8cd3-be9ebcb5d44c"
+        },
+        "item": {
+          "id": "7525f108-fc85-4160-91d5-54a4bfb99c63",
+          "name": "10 - Malformed JSON",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "profiles"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{bad",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "e85a095c-bcb9-41bf-914c-b8855039bb9f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Response is JSON\", function () { pm.response.to.be.json; });",
+                  "pm.test(\"JSON error\", function () { pm.expect(pm.response.json().error).to.eql(\"Invalid JSON\"); });"
+                ],
+                "_lastExecutionId": "ff9f1d3c-8a0e-40f6-9a5a-fdea2cf6ca2f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "3000",
+            "path": [
+              "api",
+              "profiles"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "a1c53a4a-4465-4ef5-a9a7-35ed091a0adb",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:3000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "4",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{bad",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          }
+        },
+        "response": {
+          "id": "048f618d-7337-4801-8fb5-5f4e6b09ed5a",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "24"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"18-CJr4pFJoViXrEpnOqSlEJQdXPWQ\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 06:34:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              34,
+              73,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              74,
+              83,
+              79,
+              78,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 17,
+          "responseSize": 24
+        },
+        "id": "7525f108-fc85-4160-91d5-54a4bfb99c63",
+        "assertions": [
+          {
+            "assertion": "Status is 400",
+            "skipped": false
+          },
+          {
+            "assertion": "Response is JSON",
+            "skipped": false
+          },
+          {
+            "assertion": "JSON error",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 916
+    },
+    "failures": [],
+    "error": null
+  }
+}

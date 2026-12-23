@@ -1,0 +1,19 @@
+v24.24.0
+11.21.3
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+portfolio-api@1.0.0 /workspace/scratch/fb682fcd2f90/portfolio-api
+└── express@5.3.0
+
+
+Project files:
+./.gitignore
+./Portfolio_API.postman_collection.json
+./app.js
+./controllers/profileController.js
+./middleware/validateProfile.js
+./models/profileModel.js
+./package-lock.json
+./package.json
+./routes/profileRoutes.js
+./server.js
+./tests/api.test.js

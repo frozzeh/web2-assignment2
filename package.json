@@ -1,0 +1,18 @@
+{
+  "name": "portfolio-api",
+  "version": "1.0.0",
+  "description": "Personal Portfolio Management System with Express.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [],
+  "author": "Zharkyn Akhmetov",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "private": true
+}
